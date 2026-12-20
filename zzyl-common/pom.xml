@@ -124,6 +124,17 @@
             <artifactId>jakarta.servlet-api</artifactId>
         </dependency>
 
+        <!-- knife4j 接口文档（Spring Boot 4 专用 starter） -->
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-openapi3-boot4-spring-boot-starter</artifactId>
+            <version>5.0.0</version>
+        </dependency>
+        <!-- spring-doc -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

@@ -1,6 +1,8 @@
 package com.zzyl.nursing.domain;
 
 import java.math.BigDecimal;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.zzyl.common.annotation.Excel;
@@ -12,38 +14,47 @@ import com.zzyl.common.core.domain.BaseEntity;
  * @author daiyan
  * @date 2026-12-16
  */
+@Schema(description = "护理项目实体")
 public class NursingProject extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 编号 */
+    @Schema(description = "护理项目ID")
     private Long id;
 
     /** 名称 */
+    @Schema(description = "护理项目名称")
     @Excel(name = "名称")
     private String name;
 
     /** 排序号 */
+    @Schema(description = "护理项目排序号")
     @Excel(name = "排序号")
     private Integer orderNo;
 
     /** 单位 */
+    @Schema(description = "护理项目单位")
     @Excel(name = "单位")
     private String unit;
 
     /** 价格 */
+    @Schema(description = "护理项目价格")
     @Excel(name = "价格")
     private BigDecimal price;
 
     /** 图片 */
+    @Schema(description = "护理项目图片")
     @Excel(name = "图片")
     private String image;
 
     /** 护理要求 */
+    @Schema(description = "护理项目护理要求")
     @Excel(name = "护理要求")
     private String nursingRequirement;
 
     /** 状态（0：禁用，1：启用） */
+    @Schema(description = "护理项目状态")
     @Excel(name = "状态", readConverterExp = "0=：禁用，1：启用")
     private Integer status;
 
