@@ -1,11 +1,9 @@
 package com.zzyl.nursing.controller;
 
 import java.util.List;
-
 import com.zzyl.common.core.domain.R;
-import io.swagger.v3.oas.annotations.Operation;
+
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +21,8 @@ import com.zzyl.common.core.domain.AjaxResult;
 import com.zzyl.common.enums.BusinessType;
 import com.zzyl.nursing.domain.NursingProject;
 import com.zzyl.nursing.service.INursingProjectService;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import com.zzyl.common.utils.poi.ExcelUtil;
 import com.zzyl.common.core.page.TableDataInfo;
 
@@ -30,7 +30,7 @@ import com.zzyl.common.core.page.TableDataInfo;
  * 护理项目Controller
  * 
  * @author daiyan
- * @date 2026-12-16
+ * @date 2026-12-22
  */
 @Tag(name = "护理项目管理")
 @RestController
@@ -46,7 +46,7 @@ public class NursingProjectController extends BaseController
     @Operation(summary = "查询护理项目列表")
     @PreAuthorize("@ss.hasPermi('nursing:project:list')")
     @GetMapping("/list")
-    public TableDataInfo<List<NursingProject>> list(@Parameter(description = "护理项目查询参数") NursingProject nursingProject)
+    public TableDataInfo<List<NursingProject>> list(@Parameter(description = "查询参数")  NursingProject nursingProject)
     {
         startPage();
         List<NursingProject> list = nursingProjectService.selectNursingProjectList(nursingProject);
@@ -60,7 +60,7 @@ public class NursingProjectController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:project:export')")
     @Log(title = "护理项目", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(@Parameter(description = "护理项目导出参数") HttpServletResponse response, NursingProject nursingProject)
+    public void export(@Parameter(description = "导出参数") HttpServletResponse response, @RequestBody NursingProject nursingProject)
     {
         List<NursingProject> list = nursingProjectService.selectNursingProjectList(nursingProject);
         ExcelUtil<NursingProject> util = new ExcelUtil<NursingProject>(NursingProject.class);
@@ -73,7 +73,7 @@ public class NursingProjectController extends BaseController
     @Operation(summary = "获取护理项目详细信息")
     @PreAuthorize("@ss.hasPermi('nursing:project:query')")
     @GetMapping(value = "/{id}")
-    public R<NursingProject> getInfo(@PathVariable("id") @Parameter(description = "护理项目ID") Long id)
+    public R<NursingProject> getInfo(@PathVariable("id") @Parameter(description = "护理项目id") Long id)
     {
         return R.ok(nursingProjectService.selectNursingProjectById(id));
     }
@@ -85,7 +85,7 @@ public class NursingProjectController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:project:add')")
     @Log(title = "护理项目", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody @Parameter(description = "护理项目参数") NursingProject nursingProject)
+    public AjaxResult add(@RequestBody @Parameter(description = "新增的护理项目对象")  NursingProject nursingProject)
     {
         return toAjax(nursingProjectService.insertNursingProject(nursingProject));
     }
@@ -97,7 +97,7 @@ public class NursingProjectController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:project:edit')")
     @Log(title = "护理项目", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody @Parameter(description = "护理项目修改参数") NursingProject nursingProject)
+    public AjaxResult edit(@RequestBody @Parameter(description = "修改的护理项目对象")  NursingProject nursingProject)
     {
         return toAjax(nursingProjectService.updateNursingProject(nursingProject));
     }
@@ -109,7 +109,7 @@ public class NursingProjectController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:project:remove')")
     @Log(title = "护理项目", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable @Parameter(description = "护理项目ID列表") Long[] ids)
+    public AjaxResult remove(@PathVariable @Parameter(description = "要删除的护理项目id列表") Long[] ids)
     {
         return toAjax(nursingProjectService.deleteNursingProjectByIds(ids));
     }

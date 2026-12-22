@@ -19,6 +19,8 @@
         <java.version>17</java.version>
         <spring-boot.version>4.1.2</spring-boot.version>
         <mybatis-spring-boot.version>4.1.0</mybatis-spring-boot.version>
+        <mybatis.version>3.5.19</mybatis.version>
+        <mybatis-spring.version>4.1.0</mybatis-spring.version>
         <druid.version>1.2.28</druid.version>
         <yauaa.version>8.3.0</yauaa.version>
         <kaptcha.version>2.3.3</kaptcha.version>
@@ -30,6 +32,9 @@
         <velocity.version>2.4.1</velocity.version>
         <jwt.version>0.13.0</jwt.version>
         <springdoc.version>3.3.0</springdoc.version>
+        <lombok.version>1.18.42</lombok.version>
+        <mybatis-plus-spring-boot.version>3.5.19</mybatis-plus-spring-boot.version>
+        <jsqlparser.version>4.9</jsqlparser.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -70,6 +75,18 @@
                 <groupId>org.mybatis.spring.boot</groupId>
                 <artifactId>mybatis-spring-boot-starter</artifactId>
                 <version>${mybatis-spring-boot.version}</version>
+            </dependency>
+
+            <!-- 统一 mybatis / mybatis-spring 版本，避免 MyBatis-Plus 传递的旧版本与 Spring Boot 4 不兼容 -->
+            <dependency>
+                <groupId>org.mybatis</groupId>
+                <artifactId>mybatis</artifactId>
+                <version>${mybatis.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mybatis</groupId>
+                <artifactId>mybatis-spring</artifactId>
+                <version>${mybatis-spring.version}</version>
             </dependency>
 
             <!-- 获取系统信息 -->
@@ -184,6 +201,34 @@
                 <version>${zzyl.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </dependency>
+            <!-- MyBatis-Plus 增强CRUD -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+                <version>${mybatis-plus-spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-annotation</artifactId>
+                <version>${mybatis-plus-spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser-4.9</artifactId>
+                <version>${mybatis-plus-spring-boot.version}</version>
+            </dependency>
+
+            <!-- 统一 jsqlparser 版本，解决 MyBatis-Plus 与 PageHelper 的冲突 -->
+            <dependency>
+                <groupId>com.github.jsqlparser</groupId>
+                <artifactId>jsqlparser</artifactId>
+                <version>${jsqlparser.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
