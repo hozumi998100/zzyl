@@ -35,6 +35,7 @@
         <lombok.version>1.18.42</lombok.version>
         <mybatis-plus-spring-boot.version>3.5.19</mybatis-plus-spring-boot.version>
         <jsqlparser.version>4.9</jsqlparser.version>
+        <aliyun.sdk.oss>3.17.4</aliyun.sdk.oss>
     </properties>
 
     <!-- 依赖声明 -->
@@ -200,6 +201,12 @@
                 <artifactId>zzyl-nursing-platform</artifactId>
                 <version>${zzyl.version}</version>
             </dependency>
+            <!-- 阿里云OSS -->
+            <dependency>
+                <groupId>com.zzyl</groupId>
+                <artifactId>zzyl-oss</artifactId>
+                <version>${zzyl.version}</version>
+            </dependency>
 
             <dependency>
                 <groupId>org.projectlombok</groupId>
@@ -229,6 +236,12 @@
                 <artifactId>jsqlparser</artifactId>
                 <version>${jsqlparser.version}</version>
             </dependency>
+            <!-- 阿里云OSS -->
+            <dependency>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun.sdk.oss}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -240,6 +253,7 @@
         <module>zzyl-generator</module>
         <module>zzyl-common</module>
         <module>zzyl-nursing-platform</module>
+        <module>zzyl-oss</module>
     </modules>
     <packaging>pom</packaging>
 
