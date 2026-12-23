@@ -3,6 +3,7 @@ package com.zzyl.nursing.controller;
 import java.util.List;
 import com.zzyl.common.core.domain.R;
 
+import com.zzyl.nursing.vo.NursingProjectVo;
 import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -112,5 +113,12 @@ public class NursingProjectController extends BaseController
     public AjaxResult remove(@PathVariable @Parameter(description = "要删除的护理项目id列表") Long[] ids)
     {
         return toAjax(nursingProjectService.deleteNursingProjectByIds(ids));
+    }
+
+    @GetMapping("/all")
+    @Operation(summary = "查询所有护理项目")
+    public AjaxResult listAll(){
+        List<NursingProjectVo> list= nursingProjectService.getAll();
+        return AjaxResult.success(list);
     }
 }

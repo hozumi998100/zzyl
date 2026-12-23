@@ -3,6 +3,8 @@ package com.zzyl.nursing.controller;
 import java.util.List;
 import com.zzyl.common.core.domain.R;
 
+import com.zzyl.nursing.dto.NursingPlanDto;
+import com.zzyl.nursing.vo.NursingPlanVo;
 import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -73,7 +75,7 @@ public class NursingPlanController extends BaseController
     @Operation(summary = "获取护理计划详细信息")
     @PreAuthorize("@ss.hasPermi('nursing:plan:query')")
     @GetMapping(value = "/{id}")
-    public R<NursingPlan> getInfo(@PathVariable("id") @Parameter(description = "护理计划id") Long id)
+    public R<NursingPlanVo> getInfo(@PathVariable("id") @Parameter(description = "护理计划id") Long id)
     {
         return R.ok(nursingPlanService.selectNursingPlanById(id));
     }
@@ -85,9 +87,9 @@ public class NursingPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:plan:add')")
     @Log(title = "护理计划", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody @Parameter(description = "新增的护理计划对象")  NursingPlan nursingPlan)
+    public AjaxResult add(@RequestBody @Parameter(description = "新增的护理计划对象") NursingPlanDto dto)
     {
-        return toAjax(nursingPlanService.insertNursingPlan(nursingPlan));
+        return toAjax(nursingPlanService.insertNursingPlan(dto));
     }
 
     /**
@@ -97,9 +99,9 @@ public class NursingPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:plan:edit')")
     @Log(title = "护理计划", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody @Parameter(description = "修改的护理计划对象")  NursingPlan nursingPlan)
+    public AjaxResult edit(@RequestBody @Parameter(description = "修改的护理计划对象")  NursingPlanDto dto)
     {
-        return toAjax(nursingPlanService.updateNursingPlan(nursingPlan));
+        return toAjax(nursingPlanService.updateNursingPlan(dto));
     }
 
     /**
@@ -108,9 +110,9 @@ public class NursingPlanController extends BaseController
     @Operation(summary = "删除护理计划")
     @PreAuthorize("@ss.hasPermi('nursing:plan:remove')")
     @Log(title = "护理计划", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable @Parameter(description = "要删除的护理计划id列表") Long[] ids)
+	@DeleteMapping("/{id}")
+    public AjaxResult remove(@PathVariable @Parameter(description = "要删除的护理计划id列表") Long id)
     {
-        return toAjax(nursingPlanService.deleteNursingPlanByIds(ids));
+        return toAjax(nursingPlanService.deleteNursingPlanById(id));
     }
 }

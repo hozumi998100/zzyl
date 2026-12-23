@@ -41,6 +41,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectNursingProjectVo"/>
         where id = #{id}
     </select>
+    <select id="getAll" resultType="com.zzyl.nursing.vo.NursingProjectVo">
+        select name label,id value from nursing_project
+        where status = 1
+    </select>
 
     <insert id="insertNursingProject" parameterType="NursingProject" useGeneratedKeys="true" keyProperty="id">
         insert into nursing_project
