@@ -138,4 +138,14 @@ public class NursingPlanServiceImpl extends ServiceImpl<NursingPlanMapper, Nursi
 
         return removeById(id)?1:0;
     }
+
+    /**
+     * 查询所有护理计划
+     *
+     * @return 护理计划集合
+     */
+    @Override
+    public List<NursingPlan> getAll() {
+        return nursingPlanMapper.getAll();
+    }
 }

@@ -93,4 +93,14 @@ public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, Nur
     {
         return removeById(id)?1:0;
     }
+
+    /**
+     * 查询所有护理等级
+     *
+     * @return 护理等级集合
+     */
+    @Override
+    public List<NursingLevel> getAll() {
+        return nursingLevelMapper.getAll();
+    }
 }

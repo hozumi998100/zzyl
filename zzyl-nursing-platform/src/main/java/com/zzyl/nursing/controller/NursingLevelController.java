@@ -113,4 +113,14 @@ public class NursingLevelController extends BaseController
     {
         return toAjax(nursingLevelService.deleteNursingLevelByIds(ids));
     }
+    /**
+     * 查询所有护理等级
+     */
+    @Operation(summary = "查询所有护理等级")
+    @PreAuthorize("@ss.hasPermi('nursing:level:listAll')")
+    @GetMapping("/listAll")
+    public R<List<NursingLevel>> getAll()
+    {
+        return R.ok(nursingLevelService.getAll());
+    }
 }

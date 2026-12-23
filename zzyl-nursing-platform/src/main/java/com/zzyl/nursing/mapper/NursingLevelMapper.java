@@ -4,6 +4,7 @@ import java.util.List;
 import com.zzyl.nursing.domain.NursingLevel;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 
 /**
@@ -62,4 +63,12 @@ public interface NursingLevelMapper extends BaseMapper<NursingLevel>
      * @return 结果
      */
     public int deleteNursingLevelByIds(Long[] ids);
+
+    /**
+     * 查询所有护理等级
+     *
+     * @return 护理等级集合
+     */
+    @Select("select id, name, plan_id, fee, status, description, create_time, update_time, create_by, update_by from nursing_level where status = 1")
+    public List<NursingLevel> getAll();
 }
