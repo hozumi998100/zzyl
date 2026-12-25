@@ -5,13 +5,13 @@ import com.zzyl.nursing.domain.NursingProject;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zzyl.nursing.vo.NursingProjectVo;
 import org.apache.ibatis.annotations.Mapper;
-
+import org.apache.ibatis.annotations.Select;
 
 /**
  * 护理项目Mapper接口
  * 
- * @author daiyan
- * @date 2026-12-22
+ * @author alexis
+ * @date 2025-06-02
  */
 @Mapper
 public interface NursingProjectMapper extends BaseMapper<NursingProject>
@@ -66,9 +66,8 @@ public interface NursingProjectMapper extends BaseMapper<NursingProject>
 
     /**
      * 查询所有护理项目
-     *
-     * @return 护理项目集合
+     * @return  护理项目列表
      */
-    public List<NursingProjectVo> getAll();
-
+    @Select("select name label, id value from nursing_project where status = 1")
+    List<NursingProjectVo> getAll();
 }

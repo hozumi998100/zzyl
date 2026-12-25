@@ -2,13 +2,15 @@ package com.zzyl.system.service.impl;
 
 import java.util.Collection;
 import java.util.List;
-import jakarta.annotation.PostConstruct;
+import javax.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.zzyl.common.annotation.DataSource;
 import com.zzyl.common.constant.CacheConstants;
 import com.zzyl.common.constant.UserConstants;
 import com.zzyl.common.core.redis.RedisCache;
 import com.zzyl.common.core.text.Convert;
+import com.zzyl.common.enums.DataSourceType;
 import com.zzyl.common.exception.ServiceException;
 import com.zzyl.common.utils.StringUtils;
 import com.zzyl.system.domain.SysConfig;
@@ -45,6 +47,7 @@ public class SysConfigServiceImpl implements ISysConfigService
      * @return 参数配置信息
      */
     @Override
+    @DataSource(DataSourceType.MASTER)
     public SysConfig selectConfigById(Long configId)
     {
         SysConfig config = new SysConfig();

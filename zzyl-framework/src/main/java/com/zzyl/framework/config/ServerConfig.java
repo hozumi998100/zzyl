@@ -1,6 +1,6 @@
 package com.zzyl.framework.config;
 
-import jakarta.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Component;
 import com.zzyl.common.utils.ServletUtils;
 

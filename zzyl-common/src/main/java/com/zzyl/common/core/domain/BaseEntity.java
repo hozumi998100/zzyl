@@ -10,49 +10,53 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
 /**
  * Entity基类
  * 
  * @author ruoyi
  */
-@Schema(description = "实体类基类")
+@ApiModel(value = "实体类的基类")
 public class BaseEntity implements Serializable
 {
     private static final long serialVersionUID = 1L;
 
     /** 搜索值 */
-    @Schema(description = "搜索值")
+    @ApiModelProperty(value = "搜索值")
     @JsonIgnore
     @TableField(exist = false)
     private String searchValue;
 
     /** 创建者 */
-    @Schema(description = "创建者")
+    @ApiModelProperty(value = "创建者")
     @TableField(fill = FieldFill.INSERT)
     private String createBy;
 
     /** 创建时间 */
-    @Schema(description = "创建时间")
+    @ApiModelProperty(value = "创建时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
     /** 更新者 */
-    @Schema(description = "更新者")
-    @TableField(fill = FieldFill.INSERT_UPDATE)
+    @ApiModelProperty(value = "更新者")
+    @TableField(fill = FieldFill.UPDATE)
     private String updateBy;
 
     /** 更新时间 */
-    @Schema(description = "更新时间")
+    @ApiModelProperty(value = "更新时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @TableField(fill = FieldFill.UPDATE)
     private Date updateTime;
 
     /** 备注 */
+    @ApiModelProperty(value = "备注")
     private String remark;
 
     /** 请求参数 */
+    @ApiModelProperty(value = "请求参数")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     @TableField(exist = false)
     private Map<String, Object> params;

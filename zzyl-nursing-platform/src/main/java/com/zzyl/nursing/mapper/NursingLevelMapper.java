@@ -3,15 +3,14 @@ package com.zzyl.nursing.mapper;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingLevel;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.zzyl.nursing.vo.NursingLevelVo;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
-
 
 /**
  * 护理等级Mapper接口
  * 
- * @author daiyan
- * @date 2026-12-22
+ * @author alexis
+ * @date 2025-06-02
  */
 @Mapper
 public interface NursingLevelMapper extends BaseMapper<NursingLevel>
@@ -65,10 +64,9 @@ public interface NursingLevelMapper extends BaseMapper<NursingLevel>
     public int deleteNursingLevelByIds(Long[] ids);
 
     /**
-     * 查询所有护理等级
-     *
-     * @return 护理等级集合
+     * 查询护理等级Vo列表
+     * @param nursingLevel  参数
+     * @return  结果
      */
-    @Select("select id, name, plan_id, fee, status, description, create_time, update_time, create_by, update_by from nursing_level where status = 1")
-    public List<NursingLevel> getAll();
+    List<NursingLevelVo> selectNursingLevelVoList(NursingLevel nursingLevel);
 }

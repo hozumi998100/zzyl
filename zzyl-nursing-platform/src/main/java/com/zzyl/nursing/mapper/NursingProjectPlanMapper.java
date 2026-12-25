@@ -7,14 +7,12 @@ import com.zzyl.nursing.vo.NursingProjectPlanVo;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
-
 
 /**
  * 护理计划和项目关联Mapper接口
  * 
- * @author daiyan
- * @date 2026-12-23
+ * @author alexis
+ * @date 2025-06-08
  */
 @Mapper
 public interface NursingProjectPlanMapper extends BaseMapper<NursingProjectPlan>
@@ -67,27 +65,15 @@ public interface NursingProjectPlanMapper extends BaseMapper<NursingProjectPlan>
      */
     public int deleteNursingProjectPlanByIds(Long[] ids);
 
-    /**
-     * 批量新增护理计划和项目关联
-     *
-     * @param projectPlans 护理计划和项目关联列表
-     * @param planId 计划id
-     * @return 结果
-     */
     int batchInsert(@Param("list") List<NursingProjectPlan> projectPlans, @Param("planId") Long planId);
 
     /**
-     * 查询护理计划关联项目
-     *
-     * @param planId 计划id
-     * @return 护理计划和项目关联列表
+     * 根据护理计划ID查询关联的护理项目列表
+     * @param planId    护理计划id
+     * @return
      */
-    List<NursingProjectPlanVo> selectByNursingPlanId(@Param("planId")Long planId);
+    List<NursingProjectPlanVo> selectByNursingPlanId(@Param("planId") Long planId);
 
-    /**
-     * 删除护理计划关联项目
-     * @param planId
-     */
     @Delete("delete from nursing_project_plan where plan_id = #{planId}")
-    void deleteByNursingPlanId(@Param("planId")Long planId);
+    void deleteByNursingPlanId(@Param("planId") Long planId);
 }

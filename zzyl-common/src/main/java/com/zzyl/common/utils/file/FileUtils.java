@@ -9,16 +9,15 @@ import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import org.apache.commons.io.FilenameUtils;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import com.zzyl.common.config.RuoYiConfig;
-import com.zzyl.common.constant.Constants;
 import com.zzyl.common.utils.DateUtils;
 import com.zzyl.common.utils.StringUtils;
 import com.zzyl.common.utils.uuid.IdUtils;
+import org.apache.commons.io.FilenameUtils;
 
 /**
  * 文件处理工具类
@@ -105,17 +104,6 @@ public class FileUtils
     }
 
     /**
-     * 移除路径中的请求前缀片段
-     * 
-     * @param filePath 文件路径
-     * @return 移除后的文件路径
-     */
-    public static String stripPrefix(String filePath)
-    {
-        return StringUtils.substringAfter(filePath, Constants.RESOURCE_PREFIX);
-    }
-
-    /**
      * 删除文件
      * 
      * @param filePath 文件
@@ -159,7 +147,13 @@ public class FileUtils
         }
 
         // 检查允许下载的文件规则
-        return ArrayUtils.contains(MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION, FileTypeUtils.getFileType(resource));
+        if (ArrayUtils.contains(MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION, FileTypeUtils.getFileType(resource)))
+        {
+            return true;
+        }
+
+        // 不在允许下载的文件规则
+        return false;
     }
 
     /**

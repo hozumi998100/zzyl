@@ -1,7 +1,7 @@
 package com.zzyl.nursing.dto;
 
 import com.zzyl.nursing.domain.NursingProjectPlan;
-import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.List;
@@ -15,19 +15,19 @@ public class NursingPlanDto {
     /**
      * 排序号
      */
-    @Schema(description = "排序号")
+    @ApiModelProperty(value = "排序号")
     private Integer sortNo;
 
     /**
      * 计划名称
      */
-    @Schema(description = "计划名称")
+    @ApiModelProperty(value = "计划名称")
     private String planName;
 
     /**
      * 状态（0：禁用，1：启用）
      */
-    @Schema(description = "状态（0：禁用，1：启用）")
+    @ApiModelProperty(value = "状态（0：禁用，1：启用）")
     private Integer status;
 
     /**

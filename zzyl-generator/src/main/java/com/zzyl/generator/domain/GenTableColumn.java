@@ -1,6 +1,6 @@
 package com.zzyl.generator.domain;
 
-import jakarta.validation.constraints.NotBlank;
+import javax.validation.constraints.NotBlank;
 import com.zzyl.common.core.domain.BaseEntity;
 import com.zzyl.common.utils.StringUtils;
 

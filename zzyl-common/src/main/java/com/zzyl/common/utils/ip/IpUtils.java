@@ -2,7 +2,7 @@ package com.zzyl.common.utils.ip;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import jakarta.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequest;
 import com.zzyl.common.utils.ServletUtils;
 import com.zzyl.common.utils.StringUtils;
 

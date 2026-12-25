@@ -1,7 +1,7 @@
 package com.zzyl.web.controller.system;
 
 import java.util.List;
-import jakarta.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -19,8 +19,10 @@ import com.zzyl.common.core.domain.AjaxResult;
 import com.zzyl.common.core.domain.entity.SysDept;
 import com.zzyl.common.core.domain.entity.SysRole;
 import com.zzyl.common.core.domain.entity.SysUser;
+import com.zzyl.common.core.domain.model.LoginUser;
 import com.zzyl.common.core.page.TableDataInfo;
 import com.zzyl.common.enums.BusinessType;
+import com.zzyl.common.utils.StringUtils;
 import com.zzyl.common.utils.poi.ExcelUtil;
 import com.zzyl.framework.web.service.SysPermissionService;
 import com.zzyl.framework.web.service.TokenService;
@@ -126,8 +128,14 @@ public class SysRoleController extends BaseController
         
         if (roleService.updateRole(role) > 0)
         {
-            // 刷新所有持有该角色的在线用户权限
-            tokenService.refreshPermissionByRoleId(role.getRoleId(), permissionService);
+            // 更新缓存用户权限
+            LoginUser loginUser = getLoginUser();
+            if (StringUtils.isNotNull(loginUser.getUser()) && !loginUser.getUser().isAdmin())
+            {
+                loginUser.setUser(userService.selectUserByUserName(loginUser.getUser().getUserName()));
+                loginUser.setPermissions(permissionService.getMenuPermission(loginUser.getUser()));
+                tokenService.setLoginUser(loginUser);
+            }
             return success();
         }
         return error("修改角色'" + role.getRoleName() + "'失败，请联系管理员");

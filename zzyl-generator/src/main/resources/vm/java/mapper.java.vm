@@ -8,7 +8,6 @@ import ${packageName}.domain.${subClassName};
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
-
 /**
  * ${functionName}Mapper接口
  * 

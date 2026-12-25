@@ -2,14 +2,14 @@ package com.zzyl.nursing.service;
 
 import java.util.List;
 import com.zzyl.nursing.domain.NursingProject;
-import com.baomidou.mybatisplus.spring.service.IService;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.zzyl.nursing.vo.NursingProjectVo;
 
 /**
  * 护理项目Service接口
  * 
- * @author daiyan
- * @date 2026-12-22
+ * @author alexis
+ * @date 2025-06-02
  */
 public interface INursingProjectService extends IService<NursingProject>
 {
@@ -63,8 +63,7 @@ public interface INursingProjectService extends IService<NursingProject>
 
     /**
      * 查询所有护理项目
-     *
-     * @return 护理项目集合
+     * @return  护理项目列表
      */
     List<NursingProjectVo> getAll();
 }

@@ -2,13 +2,14 @@ package com.zzyl.nursing.service;
 
 import java.util.List;
 import com.zzyl.nursing.domain.NursingLevel;
-import com.baomidou.mybatisplus.spring.service.IService;
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.zzyl.nursing.vo.NursingLevelVo;
 
 /**
  * 护理等级Service接口
  * 
- * @author daiyan
- * @date 2026-12-22
+ * @author alexis
+ * @date 2025-06-02
  */
 public interface INursingLevelService extends IService<NursingLevel>
 {
@@ -61,9 +62,15 @@ public interface INursingLevelService extends IService<NursingLevel>
     public int deleteNursingLevelById(Long id);
 
     /**
-     * 查询所有护理等级
-     *
-     * @return 护理等级集合
+     * 查询护理等级Vo列表
+     * @param nursingLevel  条件
+     * @return  结果
      */
-    public List<NursingLevel> getAll();
+    List<NursingLevelVo> selectNursingLevelVoList(NursingLevel nursingLevel);
+
+    /**
+     * 查询所有护理等级
+     * @return  结果
+     */
+    public List<NursingLevel> listAll();
 }

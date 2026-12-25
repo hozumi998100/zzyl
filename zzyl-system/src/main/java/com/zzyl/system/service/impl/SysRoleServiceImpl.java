@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.zzyl.common.annotation.DataScope;
 import com.zzyl.common.constant.UserConstants;
 import com.zzyl.common.core.domain.entity.SysRole;
+import com.zzyl.common.core.domain.entity.SysUser;
 import com.zzyl.common.exception.ServiceException;
 import com.zzyl.common.utils.SecurityUtils;
 import com.zzyl.common.utils.StringUtils;
@@ -196,7 +197,7 @@ public class SysRoleServiceImpl implements ISysRoleService
     @Override
     public void checkRoleDataScope(Long... roleIds)
     {
-        if (!SecurityUtils.isAdmin())
+        if (!SysUser.isAdmin(SecurityUtils.getUserId()))
         {
             for (Long roleId : roleIds)
             {

@@ -1,7 +1,6 @@
 package com.zzyl.web.controller.system;
 
 import java.util.List;
-import java.util.Map;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -82,7 +81,6 @@ public class SysDeptController extends BaseController
             return error("新增部门'" + dept.getDeptName() + "'失败，部门名称已存在");
         }
         dept.setCreateBy(getUsername());
-        deptService.checkDeptDataScope(dept.getParentId());
         return toAjax(deptService.insertDept(dept));
     }
 
@@ -96,7 +94,6 @@ public class SysDeptController extends BaseController
     {
         Long deptId = dept.getDeptId();
         deptService.checkDeptDataScope(deptId);
-        deptService.checkDeptDataScope(dept.getParentId());
         if (!deptService.checkDeptNameUnique(dept))
         {
             return error("修改部门'" + dept.getDeptName() + "'失败，部门名称已存在");
@@ -111,20 +108,6 @@ public class SysDeptController extends BaseController
         }
         dept.setUpdateBy(getUsername());
         return toAjax(deptService.updateDept(dept));
-    }
-
-    /**
-     * 保存部门排序
-     */
-    @PreAuthorize("@ss.hasPermi('system:dept:edit')")
-    @Log(title = "保存部门排序", businessType = BusinessType.UPDATE)
-    @PutMapping("/updateSort")
-    public AjaxResult updateSort(@RequestBody Map<String, String> params)
-    {
-        String[] deptIds = params.get("deptIds").split(",");
-        String[] orderNums = params.get("orderNums").split(",");
-        deptService.updateDeptSort(deptIds, orderNums);
-        return success();
     }
 
     /**

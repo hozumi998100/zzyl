@@ -6,12 +6,12 @@ import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.zzyl.common.annotation.DataScope;
 import com.zzyl.common.constant.UserConstants;
 import com.zzyl.common.core.domain.TreeSelect;
 import com.zzyl.common.core.domain.entity.SysDept;
 import com.zzyl.common.core.domain.entity.SysRole;
+import com.zzyl.common.core.domain.entity.SysUser;
 import com.zzyl.common.core.text.Convert;
 import com.zzyl.common.exception.ServiceException;
 import com.zzyl.common.utils.SecurityUtils;
@@ -190,7 +190,7 @@ public class SysDeptServiceImpl implements ISysDeptService
     @Override
     public void checkDeptDataScope(Long deptId)
     {
-        if (!SecurityUtils.isAdmin() && StringUtils.isNotNull(deptId))
+        if (!SysUser.isAdmin(SecurityUtils.getUserId()) && StringUtils.isNotNull(deptId))
         {
             SysDept dept = new SysDept();
             dept.setDeptId(deptId);
@@ -278,34 +278,6 @@ public class SysDeptServiceImpl implements ISysDeptService
         if (children.size() > 0)
         {
             deptMapper.updateDeptChildren(children);
-        }
-    }
-
-    /**
-     * 保存部门排序
-     *
-     * @param deptIds 部门ID数组
-     * @param orderNums 排序数组
-     */
-    @Override
-    @Transactional
-    public void updateDeptSort(String[] deptIds, String[] orderNums)
-    {
-        try
-        {
-            for (int i = 0; i < deptIds.length; i++)
-            {
-                Long deptId = Convert.toLong(deptIds[i]);
-                checkDeptDataScope(deptId);
-                SysDept dept = new SysDept();
-                dept.setDeptId(deptId);
-                dept.setOrderNum(Convert.toInt(orderNums[i]));
-                deptMapper.updateDeptSort(dept);
-            }
-        }
-        catch (Exception e)
-        {
-            throw new ServiceException("保存排序异常，请联系管理员");
         }
     }
 

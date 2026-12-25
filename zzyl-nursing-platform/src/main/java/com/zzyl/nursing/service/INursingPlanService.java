@@ -2,15 +2,15 @@ package com.zzyl.nursing.service;
 
 import java.util.List;
 import com.zzyl.nursing.domain.NursingPlan;
-import com.baomidou.mybatisplus.spring.service.IService;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.zzyl.nursing.dto.NursingPlanDto;
 import com.zzyl.nursing.vo.NursingPlanVo;
 
 /**
  * 护理计划Service接口
  * 
- * @author daiyan
- * @date 2026-12-22
+ * @author alexis
+ * @date 2025-06-02
  */
 public interface INursingPlanService extends IService<NursingPlan>
 {
@@ -62,11 +62,10 @@ public interface INursingPlanService extends IService<NursingPlan>
      */
     public int deleteNursingPlanById(Long id);
 
+
     /**
      * 查询所有护理计划
-     *
-     * @return 护理计划集合
+     * @return 护理计划列表
      */
-    public List<NursingPlan> getAll();
-
+    List<NursingPlan> getAllNursingPlans();
 }

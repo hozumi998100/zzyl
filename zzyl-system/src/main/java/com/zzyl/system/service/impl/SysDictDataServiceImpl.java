@@ -3,10 +3,8 @@ package com.zzyl.system.service.impl;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.zzyl.common.constant.UserConstants;
 import com.zzyl.common.core.domain.entity.SysDictData;
 import com.zzyl.common.utils.DictUtils;
-import com.zzyl.common.utils.StringUtils;
 import com.zzyl.system.mapper.SysDictDataMapper;
 import com.zzyl.system.service.ISysDictDataService;
 
@@ -56,24 +54,6 @@ public class SysDictDataServiceImpl implements ISysDictDataService
     public SysDictData selectDictDataById(Long dictCode)
     {
         return dictDataMapper.selectDictDataById(dictCode);
-    }
-
-    /**
-     * 校验字典数据在同类型内是否唯一（字典值类型内唯一）
-     * 
-     * @param dictData 字典数据信息
-     * @return 结果
-     */
-    @Override
-    public boolean checkDictDataUnique(SysDictData dictData)
-    {
-        Long dictCode = StringUtils.isNull(dictData.getDictCode()) ? -1L : dictData.getDictCode();
-        SysDictData data = dictDataMapper.checkDictDataUnique(dictData);
-        if (StringUtils.isNotNull(data) && data.getDictCode().longValue() != dictCode.longValue())
-        {
-            return UserConstants.NOT_UNIQUE;
-        }
-        return UserConstants.UNIQUE;
     }
 
     /**

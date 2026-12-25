@@ -2,17 +2,14 @@ package com.zzyl.common.core.domain.entity;
 
 import java.util.Date;
 import java.util.List;
-import jakarta.validation.constraints.*;
+import javax.validation.constraints.*;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zzyl.common.annotation.Excel;
 import com.zzyl.common.annotation.Excel.ColumnType;
 import com.zzyl.common.annotation.Excel.Type;
 import com.zzyl.common.annotation.Excels;
 import com.zzyl.common.core.domain.BaseEntity;
-import com.zzyl.common.utils.SecurityUtils;
 import com.zzyl.common.xss.Xss;
 
 /**
@@ -70,12 +67,8 @@ public class SysUser extends BaseEntity
     private String loginIp;
 
     /** 最后登录时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @Excel(name = "最后登录时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss", type = Type.EXPORT)
     private Date loginDate;
-
-    /** 密码最后更新时间 */
-    private Date pwdUpdateDate;
 
     /** 部门对象 */
     @Excels({
@@ -118,7 +111,12 @@ public class SysUser extends BaseEntity
 
     public boolean isAdmin()
     {
-        return SecurityUtils.isAdmin(this.userId);
+        return isAdmin(this.userId);
+    }
+
+    public static boolean isAdmin(Long userId)
+    {
+        return userId != null && 1L == userId;
     }
 
     public Long getDeptId()
@@ -199,7 +197,6 @@ public class SysUser extends BaseEntity
         this.avatar = avatar;
     }
 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     public String getPassword()
     {
         return password;
@@ -248,16 +245,6 @@ public class SysUser extends BaseEntity
     public void setLoginDate(Date loginDate)
     {
         this.loginDate = loginDate;
-    }
-
-    public Date getPwdUpdateDate()
-    {
-        return pwdUpdateDate;
-    }
-
-    public void setPwdUpdateDate(Date pwdUpdateDate)
-    {
-        this.pwdUpdateDate = pwdUpdateDate;
     }
 
     public SysDept getDept()
@@ -326,7 +313,6 @@ public class SysUser extends BaseEntity
             .append("delFlag", getDelFlag())
             .append("loginIp", getLoginIp())
             .append("loginDate", getLoginDate())
-            .append("pwdUpdateDate", getPwdUpdateDate())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
             .append("updateBy", getUpdateBy())

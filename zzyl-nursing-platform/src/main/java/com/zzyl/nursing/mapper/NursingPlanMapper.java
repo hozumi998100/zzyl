@@ -4,15 +4,12 @@ import java.util.List;
 import com.zzyl.nursing.domain.NursingPlan;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
-import org.springframework.stereotype.Service;
-
 
 /**
  * 护理计划Mapper接口
  * 
- * @author daiyan
- * @date 2026-12-22
+ * @author alexis
+ * @date 2025-06-02
  */
 @Mapper
 public interface NursingPlanMapper extends BaseMapper<NursingPlan>
@@ -64,13 +61,4 @@ public interface NursingPlanMapper extends BaseMapper<NursingPlan>
      * @return 结果
      */
     public int deleteNursingPlanByIds(Long[] ids);
-
-    /**
-     * 查询所有护理计划
-     *
-     * @return 护理计划集合
-     */
-    @Select("select plan_name planName, id from nursing_plan where status = 1")
-    public List<NursingPlan> getAll();
-
 }

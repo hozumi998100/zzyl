@@ -1,6 +1,7 @@
 package com.zzyl.framework.interceptor;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
+import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
 import com.zzyl.common.core.domain.model.LoginUser;
 import com.zzyl.common.utils.DateUtils;
 import com.zzyl.common.utils.SecurityUtils;
@@ -9,41 +10,29 @@ import org.springframework.stereotype.Component;
 
 import java.util.Date;
 
-import static com.zzyl.common.utils.SecurityUtils.getLoginUser;
-
 @Component
 public class MyMetaObjectHandler implements MetaObjectHandler {
-    /**
-     * 插入元对象字段填充（用于插入时对公共字段的填充）
-     *
-     * @param metaObject 元对象
-     */
     @Override
     public void insertFill(MetaObject metaObject) {
+        this.strictInsertFill(metaObject, "createBy", String.class, String.valueOf(getLoginUserId()));
         this.strictInsertFill(metaObject, "createTime", Date.class, DateUtils.getNowDate());
-        this.strictInsertFill(metaObject, "createBy", String.class, String.valueOf(getLoginUser()));
     }
 
-    /**
-     * 更新元对象字段填充（用于更新时对公共字段的填充）
-     *
-     * @param metaObject 元对象
-     */
     @Override
     public void updateFill(MetaObject metaObject) {
         this.setFieldValByName("updateTime", new Date(), metaObject);
-        this.setFieldValByName("updateBy", String.valueOf(getLoginUser()), metaObject);
+        this.setFieldValByName("updateBy", String.valueOf(getLoginUserId()), metaObject);
+//        this.strictInsertFill(metaObject, "updateBy", String.class, String.valueOf(getLoginUserId()));
+//        this.strictUpdateFill(metaObject, "updateTime", Date.class, DateUtils.getNowDate());
     }
-    /**
-     * 获取当前登录人的ID
-     *
-     * @return 登录人ID
-     */
-    public Long getLoginUser() {
+
+    public Long getLoginUserId() {
+        // 获取到当前登录人的信息
         LoginUser loginUser = SecurityUtils.getLoginUser();
-        if (loginUser != null) {
+        if (ObjectUtils.isNotEmpty(loginUser)) {
             return loginUser.getUserId();
         }
-        return 1L;
+    	return 1L;
     }
+
 }
