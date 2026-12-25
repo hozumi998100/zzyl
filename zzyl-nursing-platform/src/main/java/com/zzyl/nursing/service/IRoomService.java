@@ -67,4 +67,11 @@ public interface IRoomService extends IService<Room>
      * @return
      */
     List<RoomVo> getRoomsWithNurByFloorId(Long floorId);
+
+    /**
+     * 根据房间ID获取房间视图对象
+     * @param id 房间ID
+     * @return 房间视图对象
+     */
+    RoomVo getRoomById(Long id);
 }
